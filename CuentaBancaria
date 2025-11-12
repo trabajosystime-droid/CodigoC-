@@ -1,0 +1,68 @@
+namespace SistemaBancario
+{
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Text;
+    using System.Threading.Tasks;
+    using System.Web;
+
+    public class CuentaBancaria
+    {
+        // declara variables
+        private string numeroCuenta;
+        private string nombreCliente;        
+        private string apellidoCliente;
+        private int saldo = 0;
+
+        // constructor con parametros
+        //public CuentaBancaria(string _cuenta, string _nombreCliente, string _apellidoCliente, int _saldo )
+        //{
+        //    this.numeroCuenta = _cuenta;          
+        //    this.nombreCliente = _nombreCliente;
+        //    this.apellidoCliente = _apellidoCliente;
+        //    this.Saldo = _saldo;
+        //}
+
+        // constructor sin parametros
+        public CuentaBancaria()
+        {
+
+        }
+
+        // encapsulamiento
+        public string NumeroCuenta { get => numeroCuenta; set => numeroCuenta = value; }       
+        public string NombreCliente { get => nombreCliente; set => nombreCliente = value; }
+        public string ApellidoCliente { get => apellidoCliente; set => apellidoCliente = value; }
+        public int Saldo { get => saldo; set => saldo = value; }
+        
+
+        public void crearNumeroCuenta()
+        {
+            Console.Write("\nintroduce numero de cuenta:  ");
+            NumeroCuenta = Console.ReadLine();            
+        }       
+
+        public void crearNombre()
+        {            
+            Console.Write("\nIntroduce nombre del usuario:  ");
+            NombreCliente = Convert.ToString(Console.ReadLine());
+                 
+        }
+
+        public void crearApellido()
+        {            
+            Console.Write("\nIntroduce apellido del usuario: ");
+            ApellidoCliente = Convert.ToString(Console.ReadLine());            
+        }
+
+        
+        public void verSaldo()
+        {            
+            Console.WriteLine($"\nTu saldo {NombreCliente} es: $" + Saldo);               
+        }      
+
+    }
+
+    
+}
