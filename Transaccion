@@ -1,0 +1,65 @@
+namespace SistemaBancario
+{
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Text;
+    using System.Threading.Tasks;
+
+    public class Transaccion
+    {
+        public int depositar(CuentaBancaria saldo)
+        {
+            while (true)
+            {
+                try
+                {
+                    Console.WriteLine("Cuanto desea depositar");
+                    int deposito = Convert.ToInt32(Console.ReadLine());
+                    if (deposito > 0)
+                    {
+                        saldo.Saldo += deposito;
+                        Console.WriteLine("Se han cargado: $" + deposito);
+                    }
+                    else
+                    {
+                        Console.WriteLine("Valor invalido");
+                    }
+
+                    return saldo.Saldo;
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Dato invalido, intentalo nuevamente " + ex.Message);
+                }
+            }
+        }
+
+        public int retirar(CuentaBancaria saldo)
+        {
+            while (true)
+            {
+                try
+                {
+                    Console.WriteLine("Cuanto desea retirar");
+                    int retiro = Convert.ToInt32(Console.ReadLine());
+                    var result = saldo.Saldo - retiro;
+                    if (retiro < saldo.Saldo)
+                    {   
+                        saldo.Saldo = result;
+                        Console.WriteLine("Se a debitado de su cuenta: $" + retiro);
+                    }
+                    else
+                    {
+                        Console.WriteLine("Saldo insuficiente");
+                    }
+                    return saldo.Saldo;
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Dato invalido, intentalo nuevamente " + ex.Message);
+                }
+            }
+        }
+    }
+}
